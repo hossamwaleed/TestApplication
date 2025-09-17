@@ -83,7 +83,7 @@ public class ProductService (ApplicationDbContext context,IWebHostEnvironment we
     public async Task<Result<ProductResponse>> GetproductAsync(int productId,int shopId)
     {
         var Product = await Context.Products.Where(x=>x.id==productId & x.ShopId==shopId).ProjectToType<ProductResponse>().AsNoTracking().SingleOrDefaultAsync();
-
+        //
     
 
 
