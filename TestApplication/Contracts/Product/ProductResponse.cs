@@ -2,6 +2,7 @@
 
 public record ProductResponse
 (
+    int id,
     string Name,
     string Description,    
        bool hasDiscount,

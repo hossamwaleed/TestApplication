@@ -12,7 +12,7 @@ namespace TestApplication.Controllers;
 public class AuthController(IAuthService authService) : ControllerBase
 {
     private readonly IAuthService AuthService = authService;
-    [HttpPost]
+    [HttpPost("")]
 
     public async Task<IActionResult> Login(loginRequest request, CancellationToken cancellationToken)
     {

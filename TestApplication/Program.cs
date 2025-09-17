@@ -32,7 +32,7 @@ if (app.Environment.IsDevelopment())
   //  app.MapOpenApi();
  
 }
-
+app.UseCors("AllowAll");
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();

@@ -68,6 +68,7 @@ public class ProductService (ApplicationDbContext context,IWebHostEnvironment we
              $"{HttpContextAccessor.HttpContext.Request.Host}";
 
         var products =  Context.Products.Where(p=>p.ShopId==shopId).Select(p=> new ProductResponse(
+            p.id,
               p.Name,
         p.Description,
          p.hasDiscount,
@@ -86,6 +87,6 @@ public class ProductService (ApplicationDbContext context,IWebHostEnvironment we
     
 
 
-        return Product is null ? Result.Failure<ProductResponse>(ProductError.productNotExist) : Result.Success(Product.Adapt<ProductResponse>());
+        return Product is null ? Result.Failure<ProductResponse>(ProductError.productNotExist) : Result.Success(Product);
     }
 }

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity.Data;
 using TestApplication.Contracts.Authentication;
 using TestApplication.Contracts.FavouriteItem;
+using TestApplication.Contracts.Product;
 using TestApplication.DomainLayer.Entities;
 
 namespace TestApplication;
@@ -19,6 +20,13 @@ public class MappingConfig : IRegister
     .Map(dest => dest.hasDiscount, src => src.Product.hasDiscount)
     .Map(dest => dest.price, src => src.Product.price)
     .Map(dest => dest.image, src => src.Product.image); // لو عندك عمود اسمه Image
-    
+
+        config.NewConfig<Product, ProductResponse>()
+            .Map(dest => dest.id, src => src.id)
+            .Map(dest => dest.price, src => src.price)
+            .Map(dest => dest.image, src => src.image)
+            .Map(dest => dest.ImageUrl, src => "https://localhost:7257/productImage/" + src.image);
+
+
     }
 }

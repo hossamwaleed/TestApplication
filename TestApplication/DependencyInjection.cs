@@ -20,6 +20,13 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddDependencies(this IServiceCollection services,IConfiguration configuration) 
     {
+        services.AddCors(options=>options.AddPolicy(
+            "AllowAll",
+            builder=>
+            builder.AllowAnyOrigin()
+            .AllowAnyHeader()
+            .AllowAnyHeader()
+            ));
         var mappingConfig = TypeAdapterConfig.GlobalSettings;
         mappingConfig.Scan(Assembly.GetExecutingAssembly());
         services.AddScoped<IShopService,ShopService>();
